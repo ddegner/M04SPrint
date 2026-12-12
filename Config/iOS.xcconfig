@@ -1,0 +1,4 @@
+M04S_IOS_BUNDLE_ID = org.m04sprint.mobile
+M04S_APP_GROUP = group.$(M04S_IOS_BUNDLE_ID)
+
+#include? "LocalSigning.xcconfig"

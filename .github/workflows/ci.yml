@@ -1,0 +1,29 @@
+name: Build and test
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  apple-platforms:
+    runs-on: xcode-27
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test shared Swift package
+        run: swift test
+      - name: Build Mac dependencies
+        run: bash Scripts/bootstrap-pappl.sh
+      - name: Build macOS app
+        run: >-
+          xcodebuild -project M04SPrint.xcodeproj -scheme 'M04S Mac'
+          -configuration Release -destination 'platform=macOS,arch=arm64'
+          -derivedDataPath DerivedData/Mac CODE_SIGNING_ALLOWED=NO build
+      - name: Build iOS app and print action
+        run: >-
+          xcodebuild -project M04SPrint.xcodeproj -scheme 'M04S iOS'
+          -configuration Release -destination 'generic/platform=iOS'
+          -derivedDataPath DerivedData/iOS CODE_SIGNING_ALLOWED=NO build

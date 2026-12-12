@@ -1,0 +1,148 @@
+name: M04SPrint
+options:
+  deploymentTarget:
+    macOS: "26.0"
+    iOS: "17.0"
+packages:
+  M04SCore:
+    path: .
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "2"
+targets:
+  M04SMac:
+    type: application
+    platform: macOS
+    sources:
+      - path: Mac
+        excludes: ["Info.plist"]
+      - Shared
+    dependencies:
+      - package: M04SCore
+    info:
+      path: Mac/Info.plist
+      properties:
+        CFBundleDisplayName: M04S Print
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSUIElement: true
+        NSBluetoothAlwaysUsageDescription: Connect to your Phomemo M04S and send print jobs.
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_NAME: M04S Print
+        PRODUCT_BUNDLE_IDENTIFIER: com.daviddegner.m04sprint
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: YES
+        ONLY_ACTIVE_ARCH: YES
+        SWIFT_OBJC_BRIDGING_HEADER: Mac/IPPBridge.h
+        HEADER_SEARCH_PATHS: ['"$(SRCROOT)/.dependencies/pappl/include"']
+        LIBRARY_SEARCH_PATHS: ['"$(SRCROOT)/.dependencies/pappl/lib"']
+        OTHER_LDFLAGS:
+          - "-lpappl"
+          - "-lssl"
+          - "-lcrypto"
+          - "-lcups"
+          - "-lz"
+          - "-framework"
+          - CoreWLAN
+          - "-framework"
+          - SystemConfiguration
+    postBuildScripts:
+      - name: Include dependency licenses
+        script: |
+          destination="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Licenses"
+          mkdir -p "$destination"
+          cp "$SRCROOT"/.dependencies/pappl/licenses/* "$destination/"
+        basedOnDependencyAnalysis: false
+  M04SiOS:
+    type: application
+    platform: iOS
+    configFiles:
+      Debug: Config/iOS.xcconfig
+      Release: Config/iOS.xcconfig
+    sources:
+      - path: iOS
+        excludes: ["Info.plist", "SharedSettings.entitlements"]
+      - Shared
+    dependencies:
+      - package: M04SCore
+      - target: PrintAction
+        embed: true
+    info:
+      path: iOS/Info.plist
+      properties:
+        CFBundleDisplayName: M04S Print
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        M04SAppGroup: "$(M04S_APP_GROUP)"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSBluetoothAlwaysUsageDescription: Discover and check your Phomemo M04S printer.
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_NAME: M04S Print
+        PRODUCT_BUNDLE_IDENTIFIER: "$(M04S_IOS_BUNDLE_ID)"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: iOS/SharedSettings.entitlements
+  PrintAction:
+    type: app-extension
+    platform: iOS
+    configFiles:
+      Debug: Config/iOS.xcconfig
+      Release: Config/iOS.xcconfig
+    sources:
+      - path: PrintAction
+        excludes: ["Info.plist"]
+      - Shared
+    dependencies:
+      - package: M04SCore
+    info:
+      path: PrintAction/Info.plist
+      properties:
+        CFBundleDisplayName: Print to M04S
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        M04SAppGroup: "$(M04S_APP_GROUP)"
+        NSBluetoothAlwaysUsageDescription: Send this print job directly to your Phomemo M04S.
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ui-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ActionViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule: >-
+              extensionItems.@count == 1 AND
+              SUBQUERY(extensionItems, $item,
+                $item.attachments.@count == 1 AND
+                SUBQUERY($item.attachments, $attachment,
+                  ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "public.image" OR
+                  ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO "com.adobe.pdf"
+                ).@count == 1
+              ).@count == 1
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "$(M04S_IOS_BUNDLE_ID).PrintAction"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        APPLICATION_EXTENSION_API_ONLY: YES
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: iOS/SharedSettings.entitlements
+schemes:
+  M04S Mac:
+    build:
+      targets:
+        M04SMac: all
+  M04S iOS:
+    build:
+      targets:
+        M04SiOS: all

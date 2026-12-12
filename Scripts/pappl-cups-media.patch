@@ -1,0 +1,57 @@
+--- a/pappl/printer-ipp.c
++++ b/pappl/printer-ipp.c
+@@ -2233,18 +2233,44 @@
+     {
+       supported = ippFindAttribute(client->printer->driver_attrs, "media-supported", IPP_TAG_KEYWORD);
+ 
+-      if (!ippContainsString(supported, ippGetString(attr, 0, NULL)))
++      const char *name = ippGetString(attr, 0, NULL);
++      if (!ippContainsString(supported, name))
+       {
+-        if (exact)
++        // A CUPS server can forward a PPD size name in the media attribute.
++        // Resolve it to a dimension collection and use the normal media-col validation below.
++        pwg_media_t *media = NULL;
++        if (!ippFindAttribute(client->request, "media-col", IPP_TAG_ZERO))
+         {
+-	  papplClientRespondIPPUnsupported(client, attr);
+-	  valid = false;
+-	}
+-	else
+-	{
+-	  _papplClientRespondIPPIgnored(client, attr);
+-	  ippDeleteAttribute(client->request, attr);
+-	}
++          media = pwgMediaForPWG(name);
++          if (!media)
++            media = pwgMediaForPPD(name);
++        }
++
++        if (media)
++        {
++          // CUPS can truncate a PPD size expressed in points one hundredth of a millimeter short.
++          int width = media->width + (media->width % 100 == 99);
++          int length = media->length + (media->length % 100 == 99);
++          ipp_t *size = ippNew();
++          ippAddInteger(size, IPP_TAG_ZERO, IPP_TAG_INTEGER, "x-dimension", width);
++          ippAddInteger(size, IPP_TAG_ZERO, IPP_TAG_INTEGER, "y-dimension", length);
++          ipp_t *col = ippNew();
++          ippAddCollection(col, IPP_TAG_ZERO, "media-size", size);
++          ippAddCollection(client->request, IPP_TAG_JOB, "media-col", col);
++          ippDelete(col);
++          ippDelete(size);
++          ippDeleteAttribute(client->request, attr);
++        }
++        else if (exact)
++        {
++          papplClientRespondIPPUnsupported(client, attr);
++          valid = false;
++        }
++        else
++        {
++          _papplClientRespondIPPIgnored(client, attr);
++          ippDeleteAttribute(client->request, attr);
++        }
+       }
+     }
+   }

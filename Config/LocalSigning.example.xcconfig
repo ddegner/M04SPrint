@@ -1,0 +1,5 @@
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+M04S_IOS_BUNDLE_ID = com.example.m04sprint
+
+// Uncomment to use an existing group instead of group.$(M04S_IOS_BUNDLE_ID).
+// M04S_APP_GROUP = group.com.example.printers

@@ -1,0 +1,2 @@
+# The unified diff uses a space to mark empty context lines.
+Scripts/pappl-cups-media.patch whitespace=-blank-at-eol

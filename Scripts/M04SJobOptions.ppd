@@ -1,0 +1,69 @@
+*% M04S job options begin
+*OpenGroup: M04S/Phomemo M04S
+*OpenUI *m04s-roll-length/Roll Length: PickOne
+*OrderDependency: 10 AnySetup *m04s-roll-length
+*Defaultm04s-roll-length: auto
+*m04s-roll-length auto/Fit Content to Roll: "<<>>setpagedevice"
+*m04s-roll-length paper-size/Use Paper Size: "<<>>setpagedevice"
+*CloseUI: *m04s-roll-length
+*OpenUI *m04s-rendering/Rendering: PickOne
+*OrderDependency: 10 AnySetup *m04s-rendering
+*Defaultm04s-rendering: app
+*m04s-rendering app/Use app setting: "<<>>setpagedevice"
+*m04s-rendering text/Text: "<<>>setpagedevice"
+*m04s-rendering photo/Photo: "<<>>setpagedevice"
+*CloseUI: *m04s-rendering
+*OpenUI *m04s-dithering/Dithering: PickOne
+*OrderDependency: 10 AnySetup *m04s-dithering
+*Defaultm04s-dithering: app
+*m04s-dithering app/Use app setting: "<<>>setpagedevice"
+*m04s-dithering floyd-steinberg/Floyd-Steinberg: "<<>>setpagedevice"
+*m04s-dithering atkinson/Atkinson: "<<>>setpagedevice"
+*m04s-dithering blue-noise/Blue noise: "<<>>setpagedevice"
+*CloseUI: *m04s-dithering
+*OpenUI *m04s-photo-tone/Photo Tone: PickOne
+*OrderDependency: 10 AnySetup *m04s-photo-tone
+*Defaultm04s-photo-tone: app
+*m04s-photo-tone app/Use app setting: "<<>>setpagedevice"
+*m04s-photo-tone standard/Standard: "<<>>setpagedevice"
+*m04s-photo-tone lifted/Lifted midtones: "<<>>setpagedevice"
+*m04s-photo-tone calibrated-110/Calibrated 110 mm: "<<>>setpagedevice"
+*CloseUI: *m04s-photo-tone
+*OpenUI *m04s-auto-contrast/Auto Contrast: PickOne
+*OrderDependency: 10 AnySetup *m04s-auto-contrast
+*Defaultm04s-auto-contrast: app
+*m04s-auto-contrast app/Use app setting: "<<>>setpagedevice"
+*m04s-auto-contrast off/Off: "<<>>setpagedevice"
+*m04s-auto-contrast on/On: "<<>>setpagedevice"
+*CloseUI: *m04s-auto-contrast
+*OpenUI *m04s-local-contrast/Increase Local Contrast: PickOne
+*OrderDependency: 10 AnySetup *m04s-local-contrast
+*Defaultm04s-local-contrast: app
+*m04s-local-contrast app/Use app setting: "<<>>setpagedevice"
+*m04s-local-contrast off/Off: "<<>>setpagedevice"
+*m04s-local-contrast on/On: "<<>>setpagedevice"
+*CloseUI: *m04s-local-contrast
+*OpenUI *m04s-darkness/Darkness: PickOne
+*OrderDependency: 10 AnySetup *m04s-darkness
+*Defaultm04s-darkness: app
+*m04s-darkness app/Use app setting: "<<>>setpagedevice"
+*m04s-darkness light/Light: "<<>>setpagedevice"
+*m04s-darkness normal/Normal: "<<>>setpagedevice"
+*CloseUI: *m04s-darkness
+*OpenUI *m04s-trim-blank-paper/Trim Trailing Blank Paper: PickOne
+*OrderDependency: 10 AnySetup *m04s-trim-blank-paper
+*Defaultm04s-trim-blank-paper: app
+*m04s-trim-blank-paper app/Use app setting: "<<>>setpagedevice"
+*m04s-trim-blank-paper off/Off: "<<>>setpagedevice"
+*m04s-trim-blank-paper on/On: "<<>>setpagedevice"
+*CloseUI: *m04s-trim-blank-paper
+*OpenUI *m04s-tear-off-feed/Tear-off Feed: PickOne
+*OrderDependency: 10 AnySetup *m04s-tear-off-feed
+*Defaultm04s-tear-off-feed: app
+*m04s-tear-off-feed app/Use app setting: "<<>>setpagedevice"
+*m04s-tear-off-feed short/Short: "<<>>setpagedevice"
+*m04s-tear-off-feed normal/Normal: "<<>>setpagedevice"
+*m04s-tear-off-feed extra/Extra: "<<>>setpagedevice"
+*CloseUI: *m04s-tear-off-feed
+*CloseGroup: M04S
+*% M04S job options end

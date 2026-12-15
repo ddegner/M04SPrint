@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 (build 5)
+
+- Choose **Horizontal** or **Vertical** for photos on Mac and iPhone. Compare the printed dimensions in millimeters on diagrams at the same scale.
+- On Mac, **File → Print Photo…** shows the live monochrome preview for the loaded roll and paper length. The system Print dialog offers **Photo Orientation** under **Printer Features**.
+- On iPhone, **Share → Print to M04S** shows both photo sizes and starts in the photo’s original orientation.
+- The GitHub release includes a Mac app for Apple silicon running macOS 26 or later. For an existing Mac queue, run `Scripts/enable-mac-print-options.sh` after starting the updated app to add the orientation choices.
+
 ## 1.0.0 (app version 1.0, build 2)
 
 First source release of M04S Print for the Phomemo M04S.

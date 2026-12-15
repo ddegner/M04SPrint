@@ -44,13 +44,29 @@ private final class WorkerResult<Value>: @unchecked Sendable {
     }
 }
 
+private struct MacRollLayout: Sendable {
+    let paperLengthMM: Double?
+    let photoOrientation: PhotoOrientation?
+
+    init(lengthHundredthsMM: Int32, jobOptions: UnsafeRawPointer?) {
+        let length = M04SIPPJobOption(jobOptions, "m04s-roll-length").map { String(cString: $0) }
+        paperLengthMM = length == "paper-size" ? Double(lengthHundredthsMM) / 100 : nil
+        let orientation = M04SIPPJobOption(jobOptions, "m04s-photo-orientation").map { String(cString: $0) }
+        switch orientation {
+        case "horizontal": photoOrientation = .horizontal
+        case "vertical": photoOrientation = .vertical
+        default: photoOrientation = nil
+        }
+    }
+}
+
 /// PAPPL makes synchronous job callbacks on its worker, separate from CoreBluetooth and SwiftUI.
 final class MacPrintWorker: @unchecked Sendable {
     let engine = PrintEngine()
     private let lock = NSLock()
     private let log = Logger(subsystem: "com.daviddegner.m04sprint", category: "print")
     private var configuration: PrinterConfiguration
-    private var jobs = [Int32: (session: UUID, settings: PrintSettings)]()
+    private var jobs = [Int32: (session: UUID, settings: PrintSettings, layout: MacRollLayout)]()
 
     init(configuration: PrinterConfiguration) {
         self.configuration = configuration
@@ -76,22 +92,29 @@ final class MacPrintWorker: @unchecked Sendable {
         return options
     }
 
-    func begin(job: Int32, width: Int32, quality: Int32, jobOptions: UnsafeRawPointer?) throws {
+    func begin(job: Int32, width: Int32, lengthHundredthsMM: Int32, quality: Int32, jobOptions: UnsafeRawPointer?) throws {
         let snapshot = try configuration(width: width, quality: quality, jobOptions: jobOptions)
+        let layout = MacRollLayout(lengthHundredthsMM: lengthHundredthsMM, jobOptions: jobOptions)
         let session = try runOnWorker { try await self.engine.begin(snapshot) }
-        lock.withLock { jobs[job] = (session, snapshot.settings) }
+        lock.withLock { jobs[job] = (session, snapshot.settings, layout) }
     }
 
     func print(job: Int32, pointer: UnsafeMutableRawPointer, gray: Data, width: Int32, height: Int32) throws {
-        guard let (session, settings) = lock.withLock({ jobs[job] }) else {
+        guard let (session, settings, layout) = lock.withLock({ jobs[job] }) else {
             throw PrintFailure.disconnected
         }
         let address = UInt(bitPattern: pointer)
-        let page = try Rasterizer.laidOutPage(gray: gray, width: Int(width), height: Int(height), settings: settings)
+        let canceled: @Sendable () -> Bool = { M04SIPPJobCanceled(UnsafeMutableRawPointer(bitPattern: address)) }
+        let page: RasterPage
+        if let orientation = layout.photoOrientation {
+            page = try Rasterizer.photoRollPage(gray: gray, width: Int(width), height: Int(height), settings: settings,
+                                                orientation: orientation, paperLengthMM: layout.paperLengthMM,
+                                                isCanceled: canceled)
+        } else {
+            page = try Rasterizer.laidOutPage(gray: gray, width: Int(width), height: Int(height), settings: settings)
+        }
         try runOnWorker {
-            try await self.engine.print(page, in: session, isCanceled: {
-                M04SIPPJobCanceled(UnsafeMutableRawPointer(bitPattern: address))
-            })
+            try await self.engine.print(page, in: session, isCanceled: canceled)
         }
         log.notice("M04S reported the end of a page for IPP job \(job, privacy: .public).")
     }
@@ -99,8 +122,7 @@ final class MacPrintWorker: @unchecked Sendable {
     func printPDF(pointer: UnsafeMutableRawPointer, info: M04SIPPPDFInfo) throws {
         guard let path = info.path else { throw PrintFailure.invalidDocument }
         let snapshot = try configuration(width: info.rollMM, quality: info.quality, jobOptions: info.jobOptions)
-        let layout = M04SIPPJobOption(info.jobOptions, "m04s-roll-length").map { String(cString: $0) }
-        let paperLength = layout == "paper-size" ? Double(info.lengthHundredthsMM) / 100 : nil
+        let layout = MacRollLayout(lengthHundredthsMM: info.lengthHundredthsMM, jobOptions: info.jobOptions)
         let document = try PrintableDocument(url: URL(fileURLWithPath: String(cString: path)), kind: .pdf)
         let first = max(1, Int(info.firstPage))
         let last = min(document.pageCount, Int(info.lastPage))
@@ -117,7 +139,8 @@ final class MacPrintWorker: @unchecked Sendable {
                 for _ in 0..<copies {
                     for index in first...last {
                         let page = try document.renderRollPDF(page: index, settings: snapshot.settings,
-                                                              paperLengthMM: paperLength, isCanceled: canceled)
+                                                              paperLengthMM: layout.paperLengthMM,
+                                                              photoOrientation: layout.photoOrientation, isCanceled: canceled)
                         let activeSession: UUID
                         if let session {
                             activeSession = session
@@ -139,7 +162,7 @@ final class MacPrintWorker: @unchecked Sendable {
     }
 
     func end(job: Int32) {
-        guard let (session, _) = lock.withLock({ jobs.removeValue(forKey: job) }) else { return }
+        guard let session = lock.withLock({ jobs.removeValue(forKey: job)?.session }) else { return }
         _ = try? runOnWorker { await self.engine.end(session) }
     }
 
@@ -311,10 +334,10 @@ final class MacPrintService: ObservableObject {
         server = M04SIPPCreate(
             spool.path, log.path, 8631, Int32(settings.configuration.settings.roll.rawValue),
             Unmanaged.passUnretained(printWorker).toOpaque(),
-            { context, id, width, quality, jobOptions, message, capacity in
+            { context, id, width, length, quality, jobOptions, message, capacity in
                 guard let worker = worker(context) else { return Int32(M04SIPP_OFFLINE) }
                 do {
-                    try worker.begin(job: id, width: width, quality: quality, jobOptions: jobOptions)
+                    try worker.begin(job: id, width: width, lengthHundredthsMM: length, quality: quality, jobOptions: jobOptions)
                     return Int32(M04SIPP_OK)
                 } catch { return ippResult(error, message, capacity) }
             },

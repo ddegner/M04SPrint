@@ -6,6 +6,13 @@
 *m04s-roll-length auto/Fit Content to Roll: "<<>>setpagedevice"
 *m04s-roll-length paper-size/Use Paper Size: "<<>>setpagedevice"
 *CloseUI: *m04s-roll-length
+*OpenUI *m04s-photo-orientation/Photo Orientation: PickOne
+*OrderDependency: 10 AnySetup *m04s-photo-orientation
+*Defaultm04s-photo-orientation: as-sent
+*m04s-photo-orientation as-sent/As Sent: "<<>>setpagedevice"
+*m04s-photo-orientation horizontal/Horizontal: "<<>>setpagedevice"
+*m04s-photo-orientation vertical/Vertical: "<<>>setpagedevice"
+*CloseUI: *m04s-photo-orientation
 *OpenUI *m04s-rendering/Rendering: PickOne
 *OrderDependency: 10 AnySetup *m04s-rendering
 *Defaultm04s-rendering: app

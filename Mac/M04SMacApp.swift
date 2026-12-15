@@ -1,6 +1,7 @@
 import AppKit
 import ServiceManagement
 import SwiftUI
+import UniformTypeIdentifiers
 
 @main
 struct M04SMacApp: App {
@@ -12,7 +13,20 @@ struct M04SMacApp: App {
             MacSettings(service: delegate.service)
                 .frame(minWidth: 480, idealWidth: 550, minHeight: 530)
         }
+        WindowGroup("Print Photo", id: "printPhoto", for: URL.self) { $url in
+            if let url {
+                MacPhotoPrintView(url: url, printerSetup: delegate.service.settings)
+            }
+        }
+        .defaultLaunchBehavior(.suppressed)
+        .defaultSize(width: 820, height: 590)
+        .commands {
+            CommandGroup(replacing: .newItem) {
+                Button("Print Photo…", action: choosePhoto).keyboardShortcut("p")
+            }
+        }
         MenuBarExtra("M04S Print", systemImage: "printer") {
+            Button("Print Photo…", action: choosePhoto)
             Button("Printer Settings…") {
                 openWindow(id: "printerSettings")
                 NSApp.activate(ignoringOtherApps: true)
@@ -20,6 +34,16 @@ struct M04SMacApp: App {
             Divider()
             Button("Quit M04S Print") { NSApp.terminate(nil) }
         }
+    }
+
+    private func choosePhoto() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.image]
+        panel.allowsMultipleSelection = false
+        panel.prompt = "Open Photo"
+        NSApp.activate()
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        openWindow(id: "printPhoto", value: url)
     }
 }
 

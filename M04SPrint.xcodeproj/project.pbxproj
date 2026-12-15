@@ -18,8 +18,12 @@
 		70A276EA26DE769ED06C946B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 099547B9EC46D692F7D5106F /* Assets.xcassets */; };
 		79E066D7304B91BC0A449FC8 /* M04SCore in Frameworks */ = {isa = PBXBuildFile; productRef = 49B7318B790C926A77874331 /* M04SCore */; };
 		830552BAE5A35E5D79F5BBFD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0137828AD07C0375B00A2608 /* Assets.xcassets */; };
+		8A1A79C565EAFDC104013970 /* MacPhotoPrintView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20F8DB230C7667DEBFA5BC91 /* MacPhotoPrintView.swift */; };
 		A37FCE89D88C2CDA515F3859 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FAEC915ADA5AFB4CA709ACF /* SettingsView.swift */; };
 		A46748056E0946751B46BBC5 /* IPPBridge.c in Sources */ = {isa = PBXBuildFile; fileRef = 09E53771CF7A2D7DCDB94402 /* IPPBridge.c */; };
+		D9326F311CA0D5BC34DFB51F /* PhotoPrintOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A7617440AA9F6ED332A5DEB /* PhotoPrintOptions.swift */; };
+		DDF3D5B7E0598F1B0319C8FA /* PhotoPrintOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A7617440AA9F6ED332A5DEB /* PhotoPrintOptions.swift */; };
+		EA5D2FC7F27C81BDDBDC40A2 /* PhotoPrintOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A7617440AA9F6ED332A5DEB /* PhotoPrintOptions.swift */; };
 		EE37F545894464618A658BE1 /* M04SCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8AA960C16D157C0997917A87 /* M04SCore */; };
 		FFF91317A8617DAF23BB101D /* ActionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A5463044C0B6153E4FDAF1A /* ActionViewController.swift */; };
 /* End PBXBuildFile section */
@@ -55,12 +59,14 @@
 		09E53771CF7A2D7DCDB94402 /* IPPBridge.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = IPPBridge.c; sourceTree = "<group>"; };
 		0D511FC3ECC4773BDECF9735 /* PrintAction.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PrintAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		0DB4B8A380C27008547EA531 /* M04SPrint */ = {isa = PBXFileReference; lastKnownFileType = folder; name = M04SPrint; path = .; sourceTree = SOURCE_ROOT; };
+		20F8DB230C7667DEBFA5BC91 /* MacPhotoPrintView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacPhotoPrintView.swift; sourceTree = "<group>"; };
 		299106CAE12A495295331236 /* IPPBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPPBridge.h; sourceTree = "<group>"; };
 		2FAEC915ADA5AFB4CA709ACF /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		446E648E035FFA994F282D4D /* M04SPhoneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = M04SPhoneApp.swift; sourceTree = "<group>"; };
 		4CC3DCB84D2C26C459A33F1B /* PrintActionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintActionView.swift; sourceTree = "<group>"; };
 		4CCEBCFCD8C020E890D98AA6 /* iOS.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = iOS.xcconfig; sourceTree = "<group>"; };
 		5E1FF164BF2F2DCEBB9035C5 /* M04SMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = M04SMacApp.swift; sourceTree = "<group>"; };
+		6A7617440AA9F6ED332A5DEB /* PhotoPrintOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoPrintOptions.swift; sourceTree = "<group>"; };
 		8A5463044C0B6153E4FDAF1A /* ActionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionViewController.swift; sourceTree = "<group>"; };
 		ABAE21F4C8F06FE2FCF7AEC0 /* MacPrintService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacPrintService.swift; sourceTree = "<group>"; };
 		E8BA0E99A107A46C0A19BC71 /* M04SiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = M04SiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -97,6 +103,7 @@
 		0E3B28A4EA481685B494B53E /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				6A7617440AA9F6ED332A5DEB /* PhotoPrintOptions.swift */,
 				2FAEC915ADA5AFB4CA709ACF /* SettingsView.swift */,
 			);
 			path = Shared;
@@ -166,6 +173,7 @@
 				09E53771CF7A2D7DCDB94402 /* IPPBridge.c */,
 				299106CAE12A495295331236 /* IPPBridge.h */,
 				5E1FF164BF2F2DCEBB9035C5 /* M04SMacApp.swift */,
+				20F8DB230C7667DEBFA5BC91 /* MacPhotoPrintView.swift */,
 				ABAE21F4C8F06FE2FCF7AEC0 /* MacPrintService.swift */,
 			);
 			path = Mac;
@@ -324,6 +332,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				575B3AF7A63F5FFDCEE11F82 /* M04SPhoneApp.swift in Sources */,
+				DDF3D5B7E0598F1B0319C8FA /* PhotoPrintOptions.swift in Sources */,
 				4BECF0437F87CFB9C6E7C4B4 /* SettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -334,7 +343,9 @@
 			files = (
 				A46748056E0946751B46BBC5 /* IPPBridge.c in Sources */,
 				690B59BF1C1C8CDF2E77FE87 /* M04SMacApp.swift in Sources */,
+				8A1A79C565EAFDC104013970 /* MacPhotoPrintView.swift in Sources */,
 				36C96E65B63288D087BB742D /* MacPrintService.swift in Sources */,
+				D9326F311CA0D5BC34DFB51F /* PhotoPrintOptions.swift in Sources */,
 				A37FCE89D88C2CDA515F3859 /* SettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -344,6 +355,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FFF91317A8617DAF23BB101D /* ActionViewController.swift in Sources */,
+				EA5D2FC7F27C81BDDBDC40A2 /* PhotoPrintOptions.swift in Sources */,
 				30073F7FD749C28029F0BD19 /* PrintActionView.swift in Sources */,
 				2ED1E552BCA05F0E8CA7B3E5 /* SettingsView.swift in Sources */,
 			);

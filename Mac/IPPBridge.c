@@ -49,7 +49,8 @@ static const struct {
     { "m04s-darkness", 3, { "app", "light", "normal" } },
     { "m04s-trim-blank-paper", 3, { "app", "off", "on" } },
     { "m04s-tear-off-feed", 4, { "app", "short", "normal", "extra" } },
-    { "m04s-roll-length", 2, { "auto", "paper-size" } }
+    { "m04s-roll-length", 2, { "auto", "paper-size" } },
+    { "m04s-photo-orientation", 3, { "as-sent", "horizontal", "vertical" } }
 };
 
 static void setMedia(pappl_media_col_t *media, int rollMM)
@@ -125,7 +126,7 @@ static bool startJob(pappl_job_t *job, pappl_pr_options_t *options, pappl_device
 
     char message[512] = "";
     int result = server->begin(server->context, papplJobGetID(job), options->media.size_width / 100,
-                               options->print_quality, options, message, sizeof(message));
+                               options->media.size_length, options->print_quality, options, message, sizeof(message));
     if (!reportResult(job, result, message)) {
         free(raster);
         return false;

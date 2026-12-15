@@ -4,13 +4,6 @@ import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 
-enum RollLengthChoice: String, CaseIterable, Identifiable {
-    case automatic = "Fit Content to Roll"
-    case custom = "Custom Length"
-
-    var id: Self { self }
-}
-
 final class ActionViewController: UIViewController {
     private var model: PrintActionModel?
 
@@ -48,6 +41,15 @@ final class ActionViewController: UIViewController {
 
 @MainActor
 final class PrintActionModel: ObservableObject {
+    struct PreviewRequest: Equatable, Sendable {
+        let settings: PrintSettings
+        let page: Int
+        let paperLengthMM: Double?
+        let photoOrientation: PhotoOrientation?
+
+        var hasValidLength: Bool { RollLengthChoice.accepts(paperLengthMM) }
+    }
+
     @Published var settings: PrintSettings {
         didSet { if settings != oldValue { invalidatePreview() } }
     }
@@ -59,6 +61,9 @@ final class PrintActionModel: ObservableObject {
     }
     @Published var customLengthMM = 100.0 {
         didSet { if rollLength == .custom, customLengthMM != oldValue { invalidatePreview() } }
+    }
+    @Published var photoOrientation: PhotoOrientation = .horizontal {
+        didSet { if photoOrientation != oldValue { invalidatePreview() } }
     }
     @Published var lastPage = 1
     @Published var copies = 1
@@ -76,8 +81,20 @@ final class PrintActionModel: ObservableObject {
     private var previewRaster: RasterPage?
 
     var canPrint: Bool { document != nil && previewRaster != nil && preview != nil && !printing && !finished }
-    var paperLengthMM: Double? { rollLength == .custom ? customLengthMM : nil }
+    var isPhoto: Bool { document?.originalPhotoOrientation != nil }
     var printedLengthMM: Double? { previewRaster?.lengthMM }
+    var previewRequest: PreviewRequest? {
+        guard document != nil else { return nil }
+        return PreviewRequest(settings: settings, page: startPage,
+                              paperLengthMM: rollLength.paperLength(customLength: customLengthMM),
+                              photoOrientation: isPhoto ? photoOrientation : nil)
+    }
+
+    func photoLayout(for orientation: PhotoOrientation) -> PhotoPrintLayout? {
+        guard let document, let request = previewRequest, request.hasValidLength else { return nil }
+        return try? document.photoLayout(orientation: orientation, settings: request.settings,
+                                         paperLengthMM: request.paperLengthMM)
+    }
 
     private func invalidatePreview() {
         previewRaster = nil
@@ -116,9 +133,13 @@ final class PrintActionModel: ObservableObject {
 
             let file = try await Self.copyFile(from: provider, type: type)
             copiedFile = file
-            let document = try PrintableDocument(url: file, kind: kind)
+            let document = try await Task.detached(priority: .userInitiated) {
+                try PrintableDocument(url: file, kind: kind)
+            }.value
+            try Task.checkCancellation()
             self.document = document
             copiedFile = nil
+            if let original = document.originalPhotoOrientation { photoOrientation = original }
             pageCount = document.pageCount
             lastPage = pageCount
             message = ""
@@ -128,45 +149,40 @@ final class PrintActionModel: ObservableObject {
         }
     }
 
-    func renderPreview() async {
-        guard let document, !printing, !finished else { return }
-        let settings = settings
-        let page = startPage
-        let paperLength = paperLengthMM
+    func renderPreview(for request: PreviewRequest?) async {
+        guard !Task.isCancelled, let request, request == previewRequest, let document, !printing, !finished else { return }
+        message = ""
         let work = Task.detached(priority: .userInitiated) {
-            if let paperLength, !(10...Double(RasterPage.maximumLengthMM)).contains(paperLength) {
-                throw PrintFailure.transport("Enter a length between 10 and \(RasterPage.maximumLengthMM.formatted()) mm.")
-            }
-            let raster = try document.renderBandedRoll(page: page, settings: settings, paperLengthMM: paperLength)
+            guard request.hasValidLength else { throw RollLengthChoice.lengthError }
+            let raster = try document.renderBandedRoll(page: request.page, settings: request.settings,
+                                                       paperLengthMM: request.paperLengthMM,
+                                                       photoOrientation: request.photoOrientation)
+            try Task.checkCancellation()
             guard let image = raster.preview(maxDimension: 1600) else { throw PrintFailure.invalidRaster }
             return (raster, image)
         }
         do {
             let (raster, image) = try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
-            guard !Task.isCancelled, settings == self.settings, page == startPage,
-                  paperLength == paperLengthMM, !printing, !finished else { return }
+            guard !Task.isCancelled, request == previewRequest, !printing, !finished else { return }
             previewRaster = raster
             preview = image
             message = ""
         } catch is CancellationError {
             return
         } catch {
-            guard !Task.isCancelled, settings == self.settings, page == startPage,
-                  paperLength == paperLengthMM, !printing, !finished else { return }
+            guard !Task.isCancelled, request == previewRequest, !printing, !finished else { return }
             invalidatePreview()
             message = error.localizedDescription
         }
     }
 
     func printDocument(using selection: PrinterSelection) {
-        guard canPrint, let document, let previewRaster else { return }
+        guard canPrint, let document, let previewRaster, let request = previewRequest else { return }
         var configuration = PrinterConfiguration()
         configuration.printer = selection
-        configuration.settings = settings
-        let printSettings = settings
-        let pages = startPage...lastPage
+        configuration.settings = request.settings
+        let pages = request.page...lastPage
         let copies = copies
-        let paperLength = paperLengthMM
         printing = true
         finished = false
         message = "Connecting to \(selection.name)…"
@@ -188,8 +204,9 @@ final class PrintActionModel: ObservableObject {
                                 raster = previewRaster
                             } else {
                                 let rendering = Task.detached(priority: .userInitiated) {
-                                    try document.renderBandedRoll(page: page, settings: printSettings,
-                                                                  paperLengthMM: paperLength)
+                                    try document.renderBandedRoll(page: page, settings: request.settings,
+                                                                  paperLengthMM: request.paperLengthMM,
+                                                                  photoOrientation: request.photoOrientation)
                                 }
                                 raster = try await withTaskCancellationHandler {
                                     try await rendering.value

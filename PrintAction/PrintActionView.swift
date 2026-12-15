@@ -7,13 +7,6 @@ struct PrintActionView: View {
     let dismiss: () -> Void
     @State private var showOptions = false
 
-    private struct PreviewRequest: Equatable {
-        let available: Bool
-        let settings: PrintSettings
-        let page: Int
-        let paperLengthMM: Double?
-    }
-
     private var loadedRoll: Binding<RollWidth> {
         Binding(get: { model.settings.roll }, set: { width in
             printerSetup.settings.roll = width
@@ -22,6 +15,7 @@ struct PrintActionView: View {
     }
 
     var body: some View {
+        let request = model.previewRequest
         NavigationStack {
             Form {
                 if !model.finished {
@@ -32,6 +26,12 @@ struct PrintActionView: View {
                         }
                     }
                     .disabled(model.printing)
+                }
+                if model.isPhoto, !model.finished {
+                    PhotoOrientationPicker(selection: $model.photoOrientation, roll: model.settings.roll,
+                                           horizontal: model.photoLayout(for: .horizontal),
+                                           vertical: model.photoLayout(for: .vertical))
+                        .disabled(model.printing)
                 }
                 if let preview = model.preview {
                     Section("Preview") {
@@ -105,9 +105,8 @@ struct PrintActionView: View {
                 }
             }
             .task { await model.load() }
-            .task(id: PreviewRequest(available: model.pageCount > 0, settings: model.settings,
-                                     page: model.startPage, paperLengthMM: model.paperLengthMM)) {
-                await model.renderPreview()
+            .task(id: request) {
+                await model.renderPreview(for: request)
             }
         }
     }

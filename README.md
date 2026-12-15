@@ -52,6 +52,9 @@ Installing on a physical iPhone requires an Apple Developer team with App Groups
    For a queue already added through **System Settings → Printers & Scanners**, find its name with `lpstat -v` and pass it to `enable-mac-print-options.sh`.
 3. Choose **Phomemo M04S** in the normal Print dialog. Open **Printer Options → Printer Features** and choose **Phomemo M04S** under **Feature Sets**. Select **Rendering → Photo** for dithering, tone, and contrast. **Use app setting** follows the defaults from the menu bar app.
 4. Leave **Roll Length** on **Fit Content to Roll** to size the print to the visible content. In Preview, choose **Scale to Fit → Print Entire Image** to include the full photo. For an exact length or intentional margins, choose **Roll Length → Use Paper Size** and choose a size or enter a custom length with the loaded roll width.
+5. In **Photo Orientation**, choose **Horizontal** to place the photo’s long edge across the roll or **Vertical** to place it along the roll. **As Sent** follows the app’s page layout. Run `Scripts/enable-mac-print-options.sh` again for an existing queue to add this control.
+
+To compare the finished photo sizes first, choose **Print Photo…** in the M04S menu bar menu and open an image. The dialog shows both orientations at the same scale with their dimensions in millimeters. Changing the loaded roll or custom length recalculates both sizes and updates the monochrome preview. The Print dialog in other apps previews their submitted page. M04S applies its roll layout when it receives that job.
 
 Keep the menu bar app running while printing. The raster format can encode about 5.5 m per page at 300 dpi. Practical length depends on the remaining paper and printer firmware.
 

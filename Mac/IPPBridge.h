@@ -18,7 +18,7 @@ enum {
     M04SIPP_UNCERTAIN
 };
 
-typedef int (*M04SIPPBegin)(void *context, int jobID, int rollMM, int quality,
+typedef int (*M04SIPPBegin)(void *context, int jobID, int rollMM, int lengthHundredthsMM, int quality,
                            const void *jobOptions, char *message, int capacity);
 typedef int (*M04SIPPPage)(void *context, void *printJob, int jobID, const uint8_t *gray,
                           int width, int height, char *message, int capacity);

@@ -4,6 +4,8 @@ struct LaunchSettingsSection: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var settings = LaunchSettings()
     @State private var confirmRemoval = false
+    @AppStorage(PrintLaunchSession.quitAfterPrintingKey)
+    private var quitAfterPrinting = PrintLaunchSession.defaultQuitAfterPrinting
 
     var body: some View {
         Section("Automatic launch") {
@@ -13,11 +15,18 @@ struct LaunchSettingsSection: View {
             }
             Toggle(isOn: $settings.launchWhenPrinting) {
                 Text("Launch when printing")
-                Text("A helper opens M04S Print in the background and quits it when printing finishes. If you open the app yourself, it stays open.")
+                Text("A helper opens M04S Print in the background when you send a job.")
             }
             .accessibilityLabel("Launch when printing")
             .accessibilityHint("Installs or stops the background helper for the M04S queue.")
             .disabled(settings.busy || settings.helperState == nil)
+            Toggle(isOn: $quitAfterPrinting) {
+                Text("Quit after printing")
+                Text("Quit after the last job finishes, only if the helper opened the app.")
+            }
+            .accessibilityLabel("Quit after printing")
+            .accessibilityHint("Applies only when the helper launches M04S Print.")
+            .disabled(!settings.launchWhenPrinting || settings.busy)
             if let state = settings.helperState, state != .absent {
                 HStack {
                     Text(state == .enabled ? "Print helper enabled" : "Print helper inactive")

@@ -60,10 +60,11 @@ Keep the menu bar app running while a job prints. The raster format can encode a
 
 ### Automatic launch on Mac
 
-Open **Printer Settings → Automatic launch** from the printer menu. The two options work independently.
+Open **Printer Settings → Automatic launch** from the printer menu.
 
 - **Launch at login** opens M04S Print when you sign in.
-- **Launch when printing** installs a small helper for your account. It opens M04S Print in the background when you send a job to its local print queue. After both the Mac queue and the app’s print service have been idle for three seconds, the app quits. If macOS reaches the queue before the app is ready, leave the job queued for the next retry.
+- **Launch when printing** installs a small helper for your account. It opens M04S Print in the background when you send a job to its local print queue. If macOS reaches the queue before the app is ready, leave the job queued for the next retry.
+- **Quit after printing** is available when **Launch when printing** is on. By default, the app quits once the Mac queue and the app’s print service have both been idle for three seconds. Turn this option off to keep M04S Print in the menu bar after the last job.
 
 When you open the app yourself or launch it at login, it stays open. Opening **Printer Settings** or **Print Photo…** during a background job also keeps the app open.
 

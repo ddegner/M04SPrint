@@ -55,8 +55,8 @@ struct M04SMacApp: App {
 @MainActor
 final class MacAppDelegate: NSObject, NSApplicationDelegate {
     let service = MacPrintService()
-    private var session = PrintLaunchSession(arguments: ProcessInfo.processInfo.arguments)
-    var launchedByHelper: Bool { session.isTemporary }
+    private var session = PrintLaunchSession(arguments: ProcessInfo.processInfo.arguments, defaults: .standard)
+    var launchedByHelper: Bool { session.launchedByHelper }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         service.start()

@@ -1,4 +1,5 @@
 #include "IPPBridge.h"
+#include "../LaunchOnPrint/PrintQueue.h"
 
 #include <pappl/pappl.h>
 #include <pthread.h>
@@ -369,6 +370,17 @@ M04SIPPServer *M04SIPPCreate(const char *spool, const char *log, int port, int r
 
 void M04SIPPRun(M04SIPPServer *server) { papplSystemRun(server->system); }
 void M04SIPPStop(M04SIPPServer *server) { papplSystemShutdown(server->system); }
+
+bool M04SMacQueueIsIdle(const char *address)
+{
+    return printQueueState(address) == QueueIdle;
+}
+
+bool M04SIPPIsIdle(M04SIPPServer *server)
+{
+    return server && papplPrinterGetNumberOfActiveJobs(server->printer) == 0 &&
+           papplPrinterGetState(server->printer) == IPP_PSTATE_IDLE;
+}
 
 bool M04SIPPSetRoll(M04SIPPServer *server, int rollMM)
 {

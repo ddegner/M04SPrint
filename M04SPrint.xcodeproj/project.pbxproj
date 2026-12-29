@@ -25,6 +25,7 @@
 		A37FCE89D88C2CDA515F3859 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FAEC915ADA5AFB4CA709ACF /* SettingsView.swift */; };
 		A46748056E0946751B46BBC5 /* IPPBridge.c in Sources */ = {isa = PBXBuildFile; fileRef = 09E53771CF7A2D7DCDB94402 /* IPPBridge.c */; };
 		B2E39D382AA3F337EB2CFE24 /* main.c in Sources */ = {isa = PBXBuildFile; fileRef = E1E0292649D823B7600450A2 /* main.c */; };
+		D028A170E9338FE9427700D1 /* PrintLaunchSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE735209B8D5E50B856EC42F /* PrintLaunchSession.swift */; };
 		D484357EFE4E47D5A7C496D6 /* LaunchSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C09F385E5B3786896C80AA56 /* LaunchSettings.swift */; };
 		D9326F311CA0D5BC34DFB51F /* PhotoPrintOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A7617440AA9F6ED332A5DEB /* PhotoPrintOptions.swift */; };
 		DD7FA2A4B55CA48D6B64B470 /* libcups.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = F850CDC2C47BAC778E651C10 /* libcups.tbd */; };
@@ -97,8 +98,10 @@
 		ABAE21F4C8F06FE2FCF7AEC0 /* MacPrintService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacPrintService.swift; sourceTree = "<group>"; };
 		C09F385E5B3786896C80AA56 /* LaunchSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchSettings.swift; sourceTree = "<group>"; };
 		DD072DB1F61ADB829DFE2F73 /* PrintHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintHelper.swift; sourceTree = "<group>"; };
+		DE735209B8D5E50B856EC42F /* PrintLaunchSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintLaunchSession.swift; sourceTree = "<group>"; };
 		E1E0292649D823B7600450A2 /* main.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = main.c; sourceTree = "<group>"; };
 		E8BA0E99A107A46C0A19BC71 /* M04SiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = M04SiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F4F69CA548E6D12C912B43A3 /* PrintQueue.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PrintQueue.h; sourceTree = "<group>"; };
 		F850CDC2C47BAC778E651C10 /* libcups.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libcups.tbd; path = usr/lib/libcups.tbd; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -167,6 +170,7 @@
 			isa = PBXGroup;
 			children = (
 				DD072DB1F61ADB829DFE2F73 /* PrintHelper.swift */,
+				DE735209B8D5E50B856EC42F /* PrintLaunchSession.swift */,
 			);
 			path = HelperManagement;
 			sourceTree = "<group>";
@@ -243,6 +247,7 @@
 			isa = PBXGroup;
 			children = (
 				E1E0292649D823B7600450A2 /* main.c */,
+				F4F69CA548E6D12C912B43A3 /* PrintQueue.h */,
 			);
 			path = LaunchOnPrint;
 			sourceTree = "<group>";
@@ -438,6 +443,7 @@
 				36C96E65B63288D087BB742D /* MacPrintService.swift in Sources */,
 				D9326F311CA0D5BC34DFB51F /* PhotoPrintOptions.swift in Sources */,
 				8C22FBCBF1B0A5C4199D06CF /* PrintHelper.swift in Sources */,
+				D028A170E9338FE9427700D1 /* PrintLaunchSession.swift in Sources */,
 				A37FCE89D88C2CDA515F3859 /* SettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

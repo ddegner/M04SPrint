@@ -301,6 +301,17 @@ final class MacPrintService: ObservableObject {
     private let queueUpdates = DispatchQueue(label: "com.daviddegner.m04sprint.queue-updates")
     private var server: OpaquePointer?
 
+    var printerIsIdle: Bool { M04SIPPIsIdle(server) }
+
+    func macQueueIsIdle() async -> Bool {
+        let address = Self.address
+        return await withCheckedContinuation { continuation in
+            queueUpdates.async {
+                continuation.resume(returning: M04SMacQueueIsIdle(address))
+            }
+        }
+    }
+
     init() {
         let store = ConfigurationStore()
         printWorker = MacPrintWorker(configuration: store.load())

@@ -63,11 +63,13 @@ Keep the menu bar app running while a job prints. The raster format can encode a
 Open **Printer Settings → Automatic launch** from the printer menu. The two options work independently.
 
 - **Launch at login** opens M04S Print when you sign in.
-- **Launch when printing** installs a small helper for your account. It opens M04S Print in the background when you send a job to its local print queue. If macOS reaches the queue before the app is ready, leave the job queued for the next retry.
+- **Launch when printing** installs a small helper for your account. It opens M04S Print in the background when you send a job to its local print queue. After both the Mac queue and the app’s print service have been idle for three seconds, the app quits. If macOS reaches the queue before the app is ready, leave the job queued for the next retry.
+
+When you open the app yourself or launch it at login, it stays open. Opening **Printer Settings** or **Print Photo…** during a background job also keeps the app open.
 
 The helper is optional. It watches for changes to the local CUPS logs without reading their contents and checks your active jobs for the M04S queue. Turning off **Launch when printing** stops the helper and removes its login registration. **Remove Helper…** also deletes the installed helper from your account. Your printer, queued jobs, and other settings stay intact. Turn the switch back on to reinstall it.
 
-If you installed the original standalone helper, the app recognizes it automatically. To switch to the bundled version, turn **Launch when printing** off and back on.
+If you have an older helper, turn **Launch when printing** off and back on once to install the version that supports automatic quit.
 
 ## Print on iPhone
 

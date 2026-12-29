@@ -1,12 +1,11 @@
 // Per-user launchd agent. The event descriptors never read CUPS log contents.
-#include <cups/cups.h>
+#include "PrintQueue.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <spawn.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <sys/event.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -23,30 +22,14 @@ static int run(char *const argv[]) {
     return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
 }
 
-// Match the local service rather than a display name chosen in Printers & Scanners.
-static bool has_print_job(const char *address) {
-    cups_job_t *jobs = NULL;
-    int count = cupsGetJobs(&jobs, NULL, 1, CUPS_WHICHJOBS_ACTIVE);
-    bool found = false;
-    for (int i = 0; i < count && !found; i++) {
-        cups_dest_t *dest = cupsGetNamedDest(CUPS_HTTP_DEFAULT, jobs[i].dest, NULL);
-        if (!dest) continue;
-        const char *uri = cupsGetOption("device-uri", dest->num_options, dest->options);
-        found = uri && strcmp(uri, address) == 0;
-        cupsFreeDests(1, dest);
-    }
-    if (count > 0) cupsFreeJobs(count, jobs);
-    return found;
-}
-
 static void check_queue(char *app, const char *address) {
-    if (!has_print_job(address)) return;
+    if (printQueueState(address) != QueueActive) return;
 
     char uid[32];
     snprintf(uid, sizeof(uid), "%u", getuid());
     char *check[] = {"/usr/bin/pgrep", "-q", "-x", "-u", uid, "M04S Print", NULL};
     if (run(check) == 1) {
-        char *launch[] = {"/usr/bin/open", "-g", app, NULL};
+        char *launch[] = {"/usr/bin/open", "-g", app, "--args", "--m04s-launch-on-print", NULL};
         run(launch);
     }
 }
@@ -66,7 +49,6 @@ static int watch(int kq, const char *path) {
 
 int main(int argc, char **argv) {
     if (argc != 3 || argv[1][0] != '/') return EXIT_FAILURE;
-    cupsSetServer("/private/var/run/cupsd");
     int kq = kqueue();
     if (kq < 0 || fcntl(kq, F_SETFD, FD_CLOEXEC) < 0) return EXIT_FAILURE;
 

@@ -11,13 +11,17 @@ struct M04SMacApp: App {
         Window("M04S Print", id: "printerSettings") {
             MacSettings(service: delegate.service)
                 .frame(minWidth: 480, idealWidth: 550, minHeight: 530)
+                .onAppear { delegate.keepOpen() }
         }
+        .defaultLaunchBehavior(delegate.launchedByHelper ? .suppressed : .automatic)
+        .restorationBehavior(delegate.launchedByHelper ? .disabled : .automatic)
         WindowGroup("Print Photo", id: "printPhoto", for: URL.self) { $url in
             if let url {
                 MacPhotoPrintView(url: url, printerSetup: delegate.service.settings)
             }
         }
         .defaultLaunchBehavior(.suppressed)
+        .restorationBehavior(delegate.launchedByHelper ? .disabled : .automatic)
         .defaultSize(width: 820, height: 590)
         .commands {
             CommandGroup(replacing: .newItem) {
@@ -27,6 +31,7 @@ struct M04SMacApp: App {
         MenuBarExtra("M04S Print", systemImage: "printer") {
             Button("Print Photo…", action: choosePhoto)
             Button("Printer Settings…") {
+                delegate.keepOpen()
                 openWindow(id: "printerSettings")
                 NSApp.activate(ignoringOtherApps: true)
             }
@@ -36,6 +41,7 @@ struct M04SMacApp: App {
     }
 
     private func choosePhoto() {
+        delegate.keepOpen()
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.image]
         panel.allowsMultipleSelection = false
@@ -49,7 +55,32 @@ struct M04SMacApp: App {
 @MainActor
 final class MacAppDelegate: NSObject, NSApplicationDelegate {
     let service = MacPrintService()
-    func applicationDidFinishLaunching(_ notification: Notification) { service.start() }
+    private var session = PrintLaunchSession(arguments: ProcessInfo.processInfo.arguments)
+    var launchedByHelper: Bool { session.isTemporary }
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        service.start()
+        guard session.isTemporary else { return }
+        Task {
+            while session.isTemporary {
+                do { try await Task.sleep(for: .seconds(1)) }
+                catch { return }
+                guard session.isTemporary else { return }
+                let queueIdle = await service.macQueueIsIdle()
+                if session.shouldQuit(macQueueIdle: queueIdle, printerIdle: service.printerIsIdle, now: .now) {
+                    NSApp.terminate(nil)
+                    return
+                }
+            }
+        }
+    }
+
+    func keepOpen() { session.keepOpen() }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        keepOpen()
+        return true
+    }
 }
 
 private struct MacSettings: View {

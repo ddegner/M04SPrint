@@ -42,6 +42,8 @@ M04SIPPServer *M04SIPPCreate(const char *spool, const char *log, int port, int r
                            void *context, M04SIPPBegin begin, M04SIPPPage page, M04SIPPEnd end, M04SIPPPDF pdf);
 void M04SIPPRun(M04SIPPServer *server);
 void M04SIPPStop(M04SIPPServer *server);
+bool M04SIPPIsIdle(M04SIPPServer *server);
+bool M04SMacQueueIsIdle(const char *address);
 bool M04SIPPSetRoll(M04SIPPServer *server, int rollMM);
 const char *M04SIPPJobOption(const void *jobOptions, const char *name);
 bool M04SIPPJobCanceled(void *printJob);

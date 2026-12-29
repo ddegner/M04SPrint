@@ -13,7 +13,7 @@ struct LaunchSettingsSection: View {
             }
             Toggle(isOn: $settings.launchWhenPrinting) {
                 Text("Launch when printing")
-                Text("A background helper opens M04S Print when you send a job to the M04S queue.")
+                Text("A helper opens M04S Print in the background and quits it when printing finishes. If you open the app yourself, it stays open.")
             }
             .accessibilityLabel("Launch when printing")
             .accessibilityHint("Installs or stops the background helper for the M04S queue.")

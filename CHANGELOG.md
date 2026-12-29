@@ -3,6 +3,7 @@
 ## Unreleased
 
 - On Mac, choose **Launch when printing** in **Printer Settings → Automatic launch** to open M04S Print on demand. You can disable or remove the helper independently of **Launch at login**.
+- M04S Print quits after the last queued job when the helper opened it. Opening the app yourself keeps it running.
 
 ## 1.0.1 (build 5)
 

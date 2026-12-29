@@ -56,7 +56,18 @@ Installing on a physical iPhone requires an Apple Developer team with App Groups
 
 To compare the finished photo sizes first, choose **Print Photo…** in the M04S menu bar menu and open an image. The dialog shows both orientations at the same scale with their dimensions in millimeters. Changing the loaded roll or custom length recalculates both sizes and updates the monochrome preview. The Print dialog in other apps previews their submitted page. M04S applies its roll layout when it receives that job.
 
-Keep the menu bar app running while printing. The raster format can encode about 5.5 m per page at 300 dpi. Practical length depends on the remaining paper and printer firmware.
+Keep the menu bar app running while a job prints. The raster format can encode about 5.5 m per page at 300 dpi. Practical length depends on the remaining paper and printer firmware.
+
+### Automatic launch on Mac
+
+Open **Printer Settings → Automatic launch** from the printer menu. The two options work independently.
+
+- **Launch at login** opens M04S Print when you sign in.
+- **Launch when printing** installs a small helper for your account. It opens M04S Print in the background when you send a job to its local print queue. If macOS reaches the queue before the app is ready, leave the job queued for the next retry.
+
+The helper is optional. It watches for changes to the local CUPS logs without reading their contents and checks your active jobs for the M04S queue. Turning off **Launch when printing** stops the helper and removes its login registration. **Remove Helper…** also deletes the installed helper from your account. Your printer, queued jobs, and other settings stay intact. Turn the switch back on to reinstall it.
+
+If you installed the original standalone helper, the app recognizes it automatically. To switch to the bundled version, turn **Launch when printing** off and back on.
 
 ## Print on iPhone
 

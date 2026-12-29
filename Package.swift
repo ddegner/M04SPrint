@@ -7,6 +7,8 @@ let package = Package(
     products: [.library(name: "M04SCore", targets: ["M04SCore"])],
     targets: [
         .target(name: "M04SCore"),
+        .target(name: "PrintHelperSupport", path: "Mac/HelperManagement"),
+        .testTarget(name: "PrintHelperTests", dependencies: ["PrintHelperSupport"]),
         .testTarget(name: "M04SCoreTests", dependencies: ["M04SCore"])
     ],
     swiftLanguageModes: [.v5]

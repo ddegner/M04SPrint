@@ -1,5 +1,4 @@
 import AppKit
-import ServiceManagement
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -55,8 +54,6 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
 
 private struct MacSettings: View {
     @ObservedObject var service: MacPrintService
-    @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
-    @State private var loginMessage = ""
 
     var body: some View {
         SettingsView(model: service.settings) {
@@ -72,27 +69,8 @@ private struct MacSettings: View {
                 }
                 Text("In Printers & Scanners, add an IP printer at 127.0.0.1:8631. Choose Internet Printing Protocol (IPP) and enter ipp/print for Queue.")
                     .font(.callout).foregroundStyle(.secondary)
-                Toggle("Launch at login", isOn: Binding(get: { launchAtLogin }, set: setLoginItem))
-                if !loginMessage.isEmpty {
-                    Text(loginMessage).font(.callout).foregroundStyle(.secondary)
-                }
             }
-        }
-    }
-
-    private func setLoginItem(_ enabled: Bool) {
-        do {
-            if enabled {
-                try SMAppService.mainApp.register()
-            } else {
-                try SMAppService.mainApp.unregister()
-            }
-            let status = SMAppService.mainApp.status
-            launchAtLogin = status == .enabled
-            loginMessage = status == .requiresApproval ? "Enable M04S Print in Login Items to start it automatically." : ""
-        } catch {
-            launchAtLogin = SMAppService.mainApp.status == .enabled
-            loginMessage = error.localizedDescription
+            LaunchSettingsSection()
         }
     }
 }

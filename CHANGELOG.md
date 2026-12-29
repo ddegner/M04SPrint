@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- On Mac, choose **Launch when printing** in **Printer Settings → Automatic launch** to open M04S Print on demand. You can disable or remove the helper independently of **Launch at login**.
+
 ## 1.0.1 (build 5)
 
 - Choose **Horizontal** or **Vertical** for photos on Mac and iPhone. Compare the printed dimensions in millimeters on diagrams at the same scale.

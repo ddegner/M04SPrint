@@ -11,17 +11,23 @@
 		2ED1E552BCA05F0E8CA7B3E5 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FAEC915ADA5AFB4CA709ACF /* SettingsView.swift */; };
 		30073F7FD749C28029F0BD19 /* PrintActionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CC3DCB84D2C26C459A33F1B /* PrintActionView.swift */; };
 		36C96E65B63288D087BB742D /* MacPrintService.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABAE21F4C8F06FE2FCF7AEC0 /* MacPrintService.swift */; };
+		3EF86A3224E89251EBBDF380 /* LaunchSettingsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E20EFCBA02E79299787ECC7 /* LaunchSettingsSection.swift */; };
 		4BECF0437F87CFB9C6E7C4B4 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FAEC915ADA5AFB4CA709ACF /* SettingsView.swift */; };
 		575B3AF7A63F5FFDCEE11F82 /* M04SPhoneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 446E648E035FFA994F282D4D /* M04SPhoneApp.swift */; };
+		59F1C7ADC5EA619F302877E9 /* M04SLaunchOnPrint in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 76F6DA1879AAD860B098BCAD /* M04SLaunchOnPrint */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		5A64CB4CAAF0C380E1CFA66E /* M04SCore in Frameworks */ = {isa = PBXBuildFile; productRef = C5EBEF60738F849DF79ABC11 /* M04SCore */; };
 		690B59BF1C1C8CDF2E77FE87 /* M04SMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1FF164BF2F2DCEBB9035C5 /* M04SMacApp.swift */; };
 		70A276EA26DE769ED06C946B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 099547B9EC46D692F7D5106F /* Assets.xcassets */; };
 		79E066D7304B91BC0A449FC8 /* M04SCore in Frameworks */ = {isa = PBXBuildFile; productRef = 49B7318B790C926A77874331 /* M04SCore */; };
 		830552BAE5A35E5D79F5BBFD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0137828AD07C0375B00A2608 /* Assets.xcassets */; };
 		8A1A79C565EAFDC104013970 /* MacPhotoPrintView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20F8DB230C7667DEBFA5BC91 /* MacPhotoPrintView.swift */; };
+		8C22FBCBF1B0A5C4199D06CF /* PrintHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD072DB1F61ADB829DFE2F73 /* PrintHelper.swift */; };
 		A37FCE89D88C2CDA515F3859 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FAEC915ADA5AFB4CA709ACF /* SettingsView.swift */; };
 		A46748056E0946751B46BBC5 /* IPPBridge.c in Sources */ = {isa = PBXBuildFile; fileRef = 09E53771CF7A2D7DCDB94402 /* IPPBridge.c */; };
+		B2E39D382AA3F337EB2CFE24 /* main.c in Sources */ = {isa = PBXBuildFile; fileRef = E1E0292649D823B7600450A2 /* main.c */; };
+		D484357EFE4E47D5A7C496D6 /* LaunchSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = C09F385E5B3786896C80AA56 /* LaunchSettings.swift */; };
 		D9326F311CA0D5BC34DFB51F /* PhotoPrintOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A7617440AA9F6ED332A5DEB /* PhotoPrintOptions.swift */; };
+		DD7FA2A4B55CA48D6B64B470 /* libcups.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = F850CDC2C47BAC778E651C10 /* libcups.tbd */; };
 		DDF3D5B7E0598F1B0319C8FA /* PhotoPrintOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A7617440AA9F6ED332A5DEB /* PhotoPrintOptions.swift */; };
 		EA5D2FC7F27C81BDDBDC40A2 /* PhotoPrintOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A7617440AA9F6ED332A5DEB /* PhotoPrintOptions.swift */; };
 		EE37F545894464618A658BE1 /* M04SCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8AA960C16D157C0997917A87 /* M04SCore */; };
@@ -29,6 +35,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		55F3573B060A624A78328D82 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B194D1A5DFB09EBA90AD1B02 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 932C3F13BE16B112B98D2E0B;
+			remoteInfo = M04SLaunchOnPrint;
+		};
 		69C470B0C86388DB361E37E6 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = B194D1A5DFB09EBA90AD1B02 /* Project object */;
@@ -50,6 +63,17 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D69967313D882FAE72715DEF /* Embed Dependencies */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Helpers;
+			dstSubfolderSpec = 1;
+			files = (
+				59F1C7ADC5EA619F302877E9 /* M04SLaunchOnPrint in Embed Dependencies */,
+			);
+			name = "Embed Dependencies";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -62,14 +86,20 @@
 		20F8DB230C7667DEBFA5BC91 /* MacPhotoPrintView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacPhotoPrintView.swift; sourceTree = "<group>"; };
 		299106CAE12A495295331236 /* IPPBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IPPBridge.h; sourceTree = "<group>"; };
 		2FAEC915ADA5AFB4CA709ACF /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		3E20EFCBA02E79299787ECC7 /* LaunchSettingsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchSettingsSection.swift; sourceTree = "<group>"; };
 		446E648E035FFA994F282D4D /* M04SPhoneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = M04SPhoneApp.swift; sourceTree = "<group>"; };
 		4CC3DCB84D2C26C459A33F1B /* PrintActionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintActionView.swift; sourceTree = "<group>"; };
 		4CCEBCFCD8C020E890D98AA6 /* iOS.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = iOS.xcconfig; sourceTree = "<group>"; };
 		5E1FF164BF2F2DCEBB9035C5 /* M04SMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = M04SMacApp.swift; sourceTree = "<group>"; };
 		6A7617440AA9F6ED332A5DEB /* PhotoPrintOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoPrintOptions.swift; sourceTree = "<group>"; };
+		76F6DA1879AAD860B098BCAD /* M04SLaunchOnPrint */ = {isa = PBXFileReference; includeInIndex = 0; path = M04SLaunchOnPrint; sourceTree = BUILT_PRODUCTS_DIR; };
 		8A5463044C0B6153E4FDAF1A /* ActionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionViewController.swift; sourceTree = "<group>"; };
 		ABAE21F4C8F06FE2FCF7AEC0 /* MacPrintService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacPrintService.swift; sourceTree = "<group>"; };
+		C09F385E5B3786896C80AA56 /* LaunchSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchSettings.swift; sourceTree = "<group>"; };
+		DD072DB1F61ADB829DFE2F73 /* PrintHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintHelper.swift; sourceTree = "<group>"; };
+		E1E0292649D823B7600450A2 /* main.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = main.c; sourceTree = "<group>"; };
 		E8BA0E99A107A46C0A19BC71 /* M04SiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = M04SiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F850CDC2C47BAC778E651C10 /* libcups.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libcups.tbd; path = usr/lib/libcups.tbd; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -86,6 +116,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				5A64CB4CAAF0C380E1CFA66E /* M04SCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C25F0730CA2170F707823F20 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DD7FA2A4B55CA48D6B64B470 /* libcups.tbd in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -109,12 +147,28 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
+		112174BA4E8C2C3C93DEA63D /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F850CDC2C47BAC778E651C10 /* libcups.tbd */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		11BF9FEA053A3B0F76F53CF1 /* Packages */ = {
 			isa = PBXGroup;
 			children = (
 				0DB4B8A380C27008547EA531 /* M04SPrint */,
 			);
 			name = Packages;
+			sourceTree = "<group>";
+		};
+		273A520DB6F16E24D0C5DB84 /* HelperManagement */ = {
+			isa = PBXGroup;
+			children = (
+				DD072DB1F61ADB829DFE2F73 /* PrintHelper.swift */,
+			);
+			path = HelperManagement;
 			sourceTree = "<group>";
 		};
 		59C6E526CB69DB3F6AC99AAA /* iOS */ = {
@@ -130,6 +184,7 @@
 			isa = PBXGroup;
 			children = (
 				E8BA0E99A107A46C0A19BC71 /* M04SiOS.app */,
+				76F6DA1879AAD860B098BCAD /* M04SLaunchOnPrint */,
 				058B58BB5246EF766E034F28 /* M04SMac.app */,
 				0D511FC3ECC4773BDECF9735 /* PrintAction.appex */,
 			);
@@ -150,10 +205,12 @@
 			children = (
 				BCE2C1D262276BA9C3895739 /* Config */,
 				59C6E526CB69DB3F6AC99AAA /* iOS */,
+				EA3592CC65867F5471627E81 /* LaunchOnPrint */,
 				DD75622958EEFE3FE6F87DE7 /* Mac */,
 				11BF9FEA053A3B0F76F53CF1 /* Packages */,
 				6836AAD053CF1B843B5C23AB /* PrintAction */,
 				0E3B28A4EA481685B494B53E /* Shared */,
+				112174BA4E8C2C3C93DEA63D /* Frameworks */,
 				5A3909AE00002892560C47AB /* Products */,
 			);
 			sourceTree = "<group>";
@@ -172,11 +229,22 @@
 				0137828AD07C0375B00A2608 /* Assets.xcassets */,
 				09E53771CF7A2D7DCDB94402 /* IPPBridge.c */,
 				299106CAE12A495295331236 /* IPPBridge.h */,
+				C09F385E5B3786896C80AA56 /* LaunchSettings.swift */,
+				3E20EFCBA02E79299787ECC7 /* LaunchSettingsSection.swift */,
 				5E1FF164BF2F2DCEBB9035C5 /* M04SMacApp.swift */,
 				20F8DB230C7667DEBFA5BC91 /* MacPhotoPrintView.swift */,
 				ABAE21F4C8F06FE2FCF7AEC0 /* MacPrintService.swift */,
+				273A520DB6F16E24D0C5DB84 /* HelperManagement */,
 			);
 			path = Mac;
+			sourceTree = "<group>";
+		};
+		EA3592CC65867F5471627E81 /* LaunchOnPrint */ = {
+			isa = PBXGroup;
+			children = (
+				E1E0292649D823B7600450A2 /* main.c */,
+			);
+			path = LaunchOnPrint;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -208,11 +276,13 @@
 				01B0F18923BD7DCDDC54474B /* Sources */,
 				43DB2D97210ECA0855DE8CC1 /* Resources */,
 				E12D796C6E705B2A88D32987 /* Frameworks */,
+				D69967313D882FAE72715DEF /* Embed Dependencies */,
 				40414326EABDA270131D9728 /* Include dependency licenses */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				7C3FFA21670D6D395C4081E3 /* PBXTargetDependency */,
 			);
 			name = M04SMac;
 			packageProductDependencies = (
@@ -221,6 +291,24 @@
 			productName = M04SMac;
 			productReference = 058B58BB5246EF766E034F28 /* M04SMac.app */;
 			productType = "com.apple.product-type.application";
+		};
+		932C3F13BE16B112B98D2E0B /* M04SLaunchOnPrint */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8CFBFB2054E732F227367CCE /* Build configuration list for PBXNativeTarget "M04SLaunchOnPrint" */;
+			buildPhases = (
+				4DDD02671EEA7F1B8EEE46E4 /* Sources */,
+				C25F0730CA2170F707823F20 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = M04SLaunchOnPrint;
+			packageProductDependencies = (
+			);
+			productName = M04SLaunchOnPrint;
+			productReference = 76F6DA1879AAD860B098BCAD /* M04SLaunchOnPrint */;
+			productType = "com.apple.product-type.tool";
 		};
 		AC3AE8E04380D237A1A72C0D /* M04SiOS */ = {
 			isa = PBXNativeTarget;
@@ -278,6 +366,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				932C3F13BE16B112B98D2E0B /* M04SLaunchOnPrint */,
 				833392AA1F78B4F5851BF673 /* M04SMac */,
 				AC3AE8E04380D237A1A72C0D /* M04SiOS */,
 				17267CB93469A20624C3D674 /* PrintAction */,
@@ -342,11 +431,22 @@
 			buildActionMask = 2147483647;
 			files = (
 				A46748056E0946751B46BBC5 /* IPPBridge.c in Sources */,
+				D484357EFE4E47D5A7C496D6 /* LaunchSettings.swift in Sources */,
+				3EF86A3224E89251EBBDF380 /* LaunchSettingsSection.swift in Sources */,
 				690B59BF1C1C8CDF2E77FE87 /* M04SMacApp.swift in Sources */,
 				8A1A79C565EAFDC104013970 /* MacPhotoPrintView.swift in Sources */,
 				36C96E65B63288D087BB742D /* MacPrintService.swift in Sources */,
 				D9326F311CA0D5BC34DFB51F /* PhotoPrintOptions.swift in Sources */,
+				8C22FBCBF1B0A5C4199D06CF /* PrintHelper.swift in Sources */,
 				A37FCE89D88C2CDA515F3859 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4DDD02671EEA7F1B8EEE46E4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B2E39D382AA3F337EB2CFE24 /* main.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -368,6 +468,11 @@
 			isa = PBXTargetDependency;
 			target = 17267CB93469A20624C3D674 /* PrintAction */;
 			targetProxy = 69C470B0C86388DB361E37E6 /* PBXContainerItemProxy */;
+		};
+		7C3FFA21670D6D395C4081E3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 932C3F13BE16B112B98D2E0B /* M04SLaunchOnPrint */;
+			targetProxy = 55F3573B060A624A78328D82 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -427,6 +532,23 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "$(M04S_IOS_BUNDLE_ID).PrintAction";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		3B1F732455519A3FFC4365C3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.daviddegner.m04sprint.launch-on-print";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
 			};
 			name = Release;
 		};
@@ -521,6 +643,23 @@
 				PRODUCT_NAME = "M04S Print";
 				SDKROOT = macosx;
 				SWIFT_OBJC_BRIDGING_HEADER = Mac/IPPBridge.h;
+			};
+			name = Debug;
+		};
+		C0EE28F4D398CC7D8E5CDF78 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.daviddegner.m04sprint.launch-on-print";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
 			};
 			name = Debug;
 		};
@@ -682,6 +821,15 @@
 			buildConfigurations = (
 				F2EBB9053E4D45540761FDFD /* Debug */,
 				CE4D333D3A9D63E19C83ACD5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8CFBFB2054E732F227367CCE /* Build configuration list for PBXNativeTarget "M04SLaunchOnPrint" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0EE28F4D398CC7D8E5CDF78 /* Debug */,
+				3B1F732455519A3FFC4365C3 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

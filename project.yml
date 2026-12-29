@@ -12,6 +12,19 @@ settings:
     MARKETING_VERSION: "1.0.1"
     CURRENT_PROJECT_VERSION: "5"
 targets:
+  M04SLaunchOnPrint:
+    type: tool
+    platform: macOS
+    sources: [LaunchOnPrint]
+    dependencies:
+      - sdk: libcups.tbd
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.daviddegner.m04sprint.launch-on-print
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: YES
+        ONLY_ACTIVE_ARCH: YES
+        SKIP_INSTALL: YES
   M04SMac:
     type: application
     platform: macOS
@@ -21,6 +34,13 @@ targets:
       - Shared
     dependencies:
       - package: M04SCore
+      - target: M04SLaunchOnPrint
+        link: false
+        embed: true
+        codeSign: true
+        copy:
+          destination: wrapper
+          subpath: Contents/Helpers
     info:
       path: Mac/Info.plist
       properties:
